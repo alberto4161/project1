@@ -89,3 +89,14 @@ input[aria-invalid="true"]{border-color:var(--err)}
 .status[data-state="error"]{color:var(--err)}
 
 .foot{display:flex;justify-content:space-between;gap:1rem;padding:1.5rem var(--gutter);border-top:1.5px solid var(--rule);font-size:.9rem;color:var(--dim)}
+
+/* Phone number in the top bar: full number on wide screens, "Call" on narrow ones. */
+.actions{display:flex;align-items:center;gap:.4rem}
+.phone{padding:.6rem .9rem;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .2s}
+.phone:hover{background:var(--soft)}
+.phone .short{display:none}
+@media(max-width:560px){.phone .long{display:none}.phone .short{display:inline}}
+.direct{margin-top:1rem;font-weight:500}
+.direct a,.status a{color:var(--fg);text-underline-offset:3px}
+.foot{flex-wrap:wrap}
+.foot a{color:inherit;text-underline-offset:3px}

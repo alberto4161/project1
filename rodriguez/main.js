@@ -577,6 +577,13 @@
   }
 
   const form = document.getElementById('quote-form');
+  const footEmail = document.querySelector('.foot-email');
+  if (BUSINESS_EMAIL && footEmail) {
+    const link = document.createElement('a');
+    link.href = 'mailto:' + BUSINESS_EMAIL;
+    link.textContent = BUSINESS_EMAIL;
+    footEmail.append(' · ', link);
+  }
   const status = form.querySelector('.status');
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -590,7 +597,7 @@
       return;
     }
     status.dataset.state = '';
-    if (!BUSINESS_EMAIL) { status.textContent = 'This form is not switched on yet. Check back soon.'; return; }
+    if (!BUSINESS_EMAIL) { status.innerHTML = 'Email is not set up yet. Please call or text <a href="tel:+13128106927">(312) 810-6927</a>.'; return; }
     const lines = [...data.entries()].map(([key, value]) => key + ': ' + value).join('\n');
     location.href = 'mailto:' + BUSINESS_EMAIL + '?subject=' + encodeURIComponent('Quote request: ' + data.get('service')) + '&body=' + encodeURIComponent(lines);
     status.textContent = 'Opening your email app.';
