@@ -14,7 +14,8 @@ test('portfolio shows the real experience, resume and contact links', async ({ p
   await expect(page.locator('#work')).toContainText('Hats Off Hospitality');
   await expect(page.locator('#work')).toContainText('TGI Sport');
   await expect(page.locator('.ledger tbody tr')).toHaveCount(6);
-  await expect(page.locator('.track img')).toHaveCount(7);
+  await expect(page.locator('.track img')).toHaveCount(4);
+  await expect(page.locator('main')).not.toContainText('restaurant');
   await expect(page.locator('#contact a[href^="mailto:"]')).toBeVisible();
 
   // Every image file and the resume are really there.

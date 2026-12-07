@@ -132,6 +132,16 @@ ul,ol{list-style:none}
 .soccer h2{font-size:clamp(2.2rem,5vw,4rem)}
 .soccer h2 span{display:block}
 .soccer-copy p{color:var(--dim);max-width:48ch}
+/* Roosevelt gallery: two wide shots and two tall ones on a 3-column grid. */
+.soccer-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,2vw,1.4rem);padding-top:clamp(2.5rem,6vw,4.5rem)}
+.soccer-gallery li.wide{grid-column:span 2}
+.soccer-gallery figure{margin:0;height:100%;display:grid;grid-template-rows:1fr auto}
+.soccer-gallery img{width:100%;height:100%;min-height:16rem;max-height:30rem;object-fit:cover;border-radius:4px}
+.soccer-gallery figcaption{margin-top:.6rem;font-size:.9rem;color:var(--dim)}
+@media(max-width:700px){.soccer-gallery{grid-template-columns:1fr 1fr}.soccer-gallery li.wide{grid-column:1/-1}.soccer-gallery img{min-height:12rem}}
+.club-photo{margin:1.8rem 0 0}
+.club-photo img{width:100%;border-radius:4px}
+.club-photo figcaption{margin-top:.6rem;font-size:.9rem;color:var(--ink-dim,inherit);opacity:.8}
 .coaching{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(2rem,5vw,5rem);align-items:start;padding-block:clamp(3.5rem,8vw,6.5rem)}
 .coaching h3{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:1.4rem}
 .coach-item{padding:1.2rem 0;border-top:1px solid var(--rule)}
