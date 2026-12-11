@@ -2,7 +2,7 @@
   'use strict';
 
   // Quote requests open the visitor's email app. Put the business address here to switch the form on.
-  const BUSINESS_EMAIL = 'alberto416107@gmail.com';
+  const BUSINESS_EMAIL = 'rodriguezandsonschi@gmail.com';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
