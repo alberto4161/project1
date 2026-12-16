@@ -594,21 +594,46 @@
     footEmail.append(' · ', link);
   }
   const status = form.querySelector('.status');
-  form.addEventListener('submit', e => {
+  const send = form.querySelector('button[type="submit"]');
+  // Requests are posted to FormSubmit, which emails them to the business inbox. The visitor stays on the page.
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const data = new FormData(form);
     const missing = ['name', 'contact'].filter(key => !String(data.get(key)).trim());
-    form.querySelectorAll('input').forEach(input => input.setAttribute('aria-invalid', String(missing.includes(input.name))));
+    form.querySelectorAll('input:not([name="_honey"])').forEach(input => input.setAttribute('aria-invalid', String(missing.includes(input.name))));
     if (missing.length) {
       status.dataset.state = 'error';
       status.textContent = 'Add your name and a phone number or email so we can reply.';
       form.querySelector(`[name="${missing[0]}"]`).focus();
       return;
     }
+    if (String(data.get('_honey') || '')) return;
+    const fallback = 'Please call or text <a href="tel:+13128106927">(312) 810-6927</a>.';
+    if (!BUSINESS_EMAIL) { status.dataset.state = 'error'; status.innerHTML = 'Online requests are not set up yet. ' + fallback; return; }
+    const body = Object.fromEntries([...data.entries()].filter(([key]) => key !== '_honey'));
+    body._subject = 'New quote request: ' + body.service + ' (' + body.name + ')';
+    body._template = 'table';
+    body._captcha = 'false';
     status.dataset.state = '';
-    if (!BUSINESS_EMAIL) { status.innerHTML = 'Email is not set up yet. Please call or text <a href="tel:+13128106927">(312) 810-6927</a>.'; return; }
-    const lines = [...data.entries()].map(([key, value]) => key + ': ' + value).join('\n');
-    location.href = 'mailto:' + BUSINESS_EMAIL + '?subject=' + encodeURIComponent('Quote request: ' + data.get('service')) + '&body=' + encodeURIComponent(lines);
-    status.textContent = 'Opening your email app.';
+    status.textContent = 'Sending your request...';
+    send.disabled = true;
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + BUSINESS_EMAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+      const first = String(body.name).trim().split(/\s+/)[0];
+      form.reset();
+      status.dataset.state = 'done';
+      status.textContent = 'Thanks, ' + first + '. We got your request and will get back to you soon.';
+    } catch (err) {
+      status.dataset.state = 'error';
+      status.innerHTML = 'Your request did not go through. ' + fallback;
+    } finally {
+      send.disabled = false;
+    }
   });
 })();

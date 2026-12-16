@@ -106,3 +106,11 @@ input[aria-invalid="true"]{border-color:var(--err)}
 .tip h3{margin:0 0 .35rem;font:800 1.15rem/1.2 var(--display);font-stretch:85%;color:var(--fg)}
 .panels .tip p{color:var(--fg);font-size:.98rem}
 @media(prefers-reduced-motion:no-preference){[data-switched] .panels section>:nth-child(4){animation-delay:.15s}}
+
+/* Quote form extras */
+textarea{width:100%;padding:.8rem 1rem;border:1.5px solid var(--field-border);border-radius:8px;background:var(--field);color:var(--fg);font:400 1.05rem/1.5 var(--body);resize:vertical}
+textarea:focus-visible{outline-offset:1px;border-color:var(--accent)}
+.opt{font-weight:400;color:var(--dim)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn:disabled{opacity:.6;cursor:wait}
+.status[data-state="done"]{font-weight:600}

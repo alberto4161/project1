@@ -90,3 +90,31 @@ test('quote form asks for the missing details', async ({ page }) => {
   await expect(page.locator('.status')).toContainText('Add your name');
   await expect(page.locator('input[name="name"]')).toBeFocused();
 });
+
+test('quote form sends in place and thanks the visitor', async ({ page }) => {
+  let sent = null;
+  await page.route('https://formsubmit.co/**', async route => {
+    sent = { url: route.request().url(), body: route.request().postDataJSON() };
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":"true"}' });
+  });
+  await page.goto('/rodriguez/');
+  await page.fill('input[name="name"]', 'Maria Lopez');
+  await page.fill('input[name="contact"]', '773-555-0100');
+  await page.fill('textarea[name="details"]', 'Corner lot');
+  await page.press('input[name="contact"]', 'Enter');
+  await expect(page.locator('.status')).toContainText('Thanks, Maria');
+  expect(page.url()).toContain('/rodriguez/');
+  expect(sent.url).toContain('rodriguezandsonschi@gmail.com');
+  expect(sent.body).toMatchObject({ name: 'Maria Lopez', contact: '773-555-0100', details: 'Corner lot' });
+  await expect(page.locator('input[name="name"]')).toHaveValue('');
+});
+
+test('quote form falls back to call or text when sending fails', async ({ page }) => {
+  await page.route('https://formsubmit.co/**', route => route.fulfill({ status: 500, body: '{}' }));
+  await page.goto('/rodriguez/');
+  await page.fill('input[name="name"]', 'Maria');
+  await page.fill('input[name="contact"]', 'maria@example.com');
+  await page.click('#quote-form button');
+  await expect(page.locator('.status')).toContainText('did not go through');
+  await expect(page.locator('input[name="name"]')).toHaveValue('Maria');
+});
