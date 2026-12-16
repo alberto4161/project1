@@ -118,3 +118,22 @@ test('quote form falls back to call or text when sending fails', async ({ page }
   await expect(page.locator('.status')).toContainText('did not go through');
   await expect(page.locator('input[name="name"]')).toHaveValue('Maria');
 });
+
+test('soccer trainer runs, can be installed and starts a workout', async ({ page }) => {
+  const errors = watch(page);
+  await page.goto('/trainer/');
+  await expect(page.locator('h1')).toHaveText('Soccer training');
+  for (const f of ['manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']) {
+    expect((await page.request.get(new URL(f, page.url()).href)).ok(), f).toBeTruthy();
+  }
+  await page.getByRole('button', { name: 'Add this app to your phone' }).click();
+  await expect(page.locator('#help')).toBeVisible();
+  await page.getByRole('button', { name: /Pick a ready workout/ }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.locator('section.work')).toHaveCount(5);
+  await page.getByRole('button', { name: 'Choose' }).first().click();
+  await page.getByRole('button', { name: 'Start session' }).click();
+  await expect(page.locator('#run')).toBeVisible();
+  await expect(page.locator('#clock')).toBeVisible();
+  expect(errors).toEqual([]);
+});
