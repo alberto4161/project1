@@ -100,3 +100,9 @@ input[aria-invalid="true"]{border-color:var(--err)}
 .direct a,.status a{color:var(--fg);text-underline-offset:3px}
 .foot{flex-wrap:wrap}
 .foot a{color:inherit;text-underline-offset:3px}
+
+/* Seasonal heads-up inside each panel */
+.tip{margin-top:1rem;padding:1rem 1.2rem;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;background:var(--soft)}
+.tip h3{margin:0 0 .35rem;font:800 1.15rem/1.2 var(--display);font-stretch:85%;color:var(--fg)}
+.panels .tip p{color:var(--fg);font-size:.98rem}
+@media(prefers-reduced-motion:no-preference){[data-switched] .panels section>:nth-child(4){animation-delay:.15s}}

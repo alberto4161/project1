@@ -60,6 +60,7 @@ test('business tabs switch seasons and every scene draws', async ({ page }) => {
 
 test('snow blower clears the drift, then the snow comes back', async ({ page }) => {
   test.setTimeout(90000);
+  await page.clock.setFixedTime(new Date('2027-01-15T07:00:00'));
   await page.goto('/rodriguez/');
   // Share of the bottom strip of the scene (just above the walk) that is covered in snow.
   const cover = () => page.locator('#fx').evaluate(cv => {
@@ -72,6 +73,15 @@ test('snow blower clears the drift, then the snow comes back', async ({ page }) 
   expect(await cover()).toBeGreaterThan(0.8);
   await expect.poll(cover, { message: 'cleared after the pass', timeout: 30000 }).toBeLessThan(0.15);
   await expect.poll(cover, { message: 'snow has built up again', timeout: 30000 }).toBeGreaterThan(0.6);
+});
+
+test('business site opens on the current season with its tip', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-10-20T12:00:00'));
+  await page.goto('/rodriguez/');
+  await expect(page.locator('html')).toHaveAttribute('data-season', 'fall');
+  await expect(page.locator('#p-fall .tip')).toContainText('storm drains');
+  await page.click('#t-snow');
+  await expect(page.locator('#p-snow .tip')).toContainText('10 AM');
 });
 
 test('quote form asks for the missing details', async ({ page }) => {

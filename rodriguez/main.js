@@ -520,7 +520,7 @@
   // The loop only runs while the scene is on screen and the tab is visible.
   function play() { if (!raf && !reduce && scene && onScreen && !document.hidden) raf = requestAnimationFrame(tick); }
 
-  function select(name, focus) {
+  function show(name, focus) {
     tabs.forEach(tab => {
       const on = tab.id === 't-' + name;
       tab.setAttribute('aria-selected', String(on));
@@ -528,6 +528,10 @@
       document.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
       if (on && focus) tab.focus();
     });
+  }
+
+  function select(name, focus) {
+    show(name, focus);
     if (name === season) return;
     season = name;
     root.dataset.season = name;
@@ -550,6 +554,11 @@
       select(tabs[(to + tabs.length) % tabs.length].id.slice(2), true);
     });
   });
+
+  // Open on the season it is now: snow December to March, lawn April to August, fall September to November.
+  const month = new Date().getMonth();
+  const current = month === 11 || month < 3 ? 'snow' : month < 8 ? 'lawn' : 'fall';
+  if (current !== season) { show(current); season = current; root.dataset.season = current; }
 
   fit();
   new ResizeObserver(fit).observe(cv);
